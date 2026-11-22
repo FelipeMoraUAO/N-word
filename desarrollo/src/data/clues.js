@@ -1,0 +1,83 @@
+import { config } from "./config.js";
+// Contenido ficticio de ejemplo. Sustituye los textos y fotos por los tuyos.
+export const clues = [
+  {
+    id: "inicio",
+    code: config.firstEvidenceAnswer,
+    accessCode: config.firstEvidenceAccessCode,
+    question: "¿Cuál es la palabra que más se repite en la canción “22” de Taylor Swift?",
+    hint: "Escucha la canción del llavero y escribe una sola palabra en inglés.",
+    prompt: "¿Ya encontraste el regalo escondido? Escanea el código de Spotify de tu llavero, escucha la canción y responde para descubrir esta evidencia.",
+    image: "./assets/images/evidence-1.png",
+    title: "Primer descubrimiento",
+    description: "Un regalo escondido y una canción para empezar.",
+    type: "polaroid",
+    requires: [],
+    locked: true,
+    unlockAt: "2026-11-08T00:00:00-05:00",
+    content:
+      "Dos llaveros, una sola argolla: el código de Spotify de “22” de Taylor Swift y unas gafas de corazón inspiradas en la canción. Un pequeño regalo para dar comienzo a esta historia.",
+    success: "La primera pieza ya está en su lugar.",
+  },
+  {
+    id: "diario",
+    code: "BCEC4F",
+    hint: "Introduce el código que acompaña esta evidencia.",
+    image: "./assets/images/evidence-2.png",
+    title: "Segundo descubrimiento",
+    description: "Hay algo entre estas páginas…",
+    type: "note",
+    requires: ["inicio"],
+    unlockAt: "2026-11-13T00:00:00-05:00",
+    locked: true,
+    content:
+      "Acertijo de ejemplo: tengo hojas, pero no soy un árbol. Guardo historias, pero no puedo hablar. ¿Qué soy?",
+    success: "¡Exacto! Hay historias que merecen un capítulo nuevo.",
+  },
+  {
+    id: "postal",
+    code: "9B5C51",
+    hint: "Introduce el código que acompaña esta evidencia.",
+    image: "./assets/images/evidence-3.png",
+    title: "Tercer descubrimiento",
+    description: "Destino: un próximo recuerdo.",
+    type: "postcard",
+    requires: ["diario"],
+    unlockAt: "2026-11-18T00:00:00-05:00",
+    locked: true,
+    content:
+      "Aquí puedes añadir una pista sobre un lugar, una canción o una futura aventura. Este paisaje es solo un marcador de posición.",
+    success: "Destino encontrado. Todavía queda una sorpresa.",
+  },
+  {
+    id: "sobre",
+    code: "6AB874",
+    hint: "Introduce el código que acompaña esta evidencia.",
+    image: "./assets/images/evidence-4.png",
+    title: "Cuarto descubrimiento",
+    description: "Una carta con destinataria especial.",
+    type: "envelope",
+    requires: ["postal"],
+    unlockAt: "2026-11-23T00:00:00-05:00",
+    locked: true,
+    content:
+      "Carta de ejemplo: hay detalles pequeños capaces de volver extraordinario un día. Reemplaza estas líneas por tu mensaje personal para Natalia.",
+    success: "Carta abierta. El último símbolo te espera.",
+  },
+  {
+    id: "estrella",
+    code: "46A562",
+    hint: "Introduce el código que acompaña esta evidencia.",
+    image: "./assets/images/evidence-5.png",
+    title: "Quinto descubrimiento",
+    description: "El secreto está a un corazón de distancia.",
+    type: "symbol",
+    requires: ["sobre"],
+    unlockAt: "2026-11-27T00:00:00-05:00",
+    locked: true,
+    content:
+      "Último acertijo de ejemplo: aparece de noche y brilla en el cielo. Completa la palabra: E S T R _ L L A.",
+    success:
+      "Expediente completo. Has encontrado todas las pistas. ♡",
+  },
+];
