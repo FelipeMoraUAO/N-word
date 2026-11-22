@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import InvitationPreview from "./InvitationPreview";
 import { config } from "../data/config";
 
@@ -10,40 +9,7 @@ export default function SurprisePage() {
   });
   const [stage, setStage] = useState(-1);
   const [musicStartedAt, setMusicStartedAt] = useState(() => window.proyectoNMusicStartedAt ?? null);
-  const [answer, setAnswer] = useState(null);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [noPosition, setNoPosition] = useState(null);
-
-  useEffect(() => {
-    const reset = () => setNoPosition(null);
-    window.addEventListener("resize", reset);
-    window.visualViewport?.addEventListener("resize", reset);
-    return () => {
-      window.removeEventListener("resize", reset);
-      window.visualViewport?.removeEventListener("resize", reset);
-    };
-  }, []);
-
-  function moveNo(event) {
-    const { width, height } = event.currentTarget.getBoundingClientRect();
-    const viewport = window.visualViewport;
-    const left = (viewport?.offsetLeft || 0) + 16;
-    const top = (viewport?.offsetTop || 0) + 16;
-    const maxLeft = left + Math.max(0, (viewport?.width || window.innerWidth) - width - 32);
-    const maxTop = top + Math.max(0, (viewport?.height || window.innerHeight) - height - 32);
-    const protectedRects = [...document.querySelectorAll(".surprise-answers .primary, .surprise-back, .music-controls")]
-      .map((element) => element.getBoundingClientRect());
-    for (let attempt = 0; attempt < 60; attempt++) {
-      const x = left + Math.random() * (maxLeft - left);
-      const y = top + Math.random() * (maxTop - top);
-      const overlaps = protectedRects.some((rect) => x < rect.right + 14 && x + width > rect.left - 14 && y < rect.bottom + 14 && y + height > rect.top - 14);
-      const nearPointer = Math.abs(x + width / 2 - event.clientX) < width && Math.abs(y + height / 2 - event.clientY) < height + 20;
-      if (!overlaps && !nearPointer) {
-        setNoPosition({ position: "fixed", left: `${x}px`, top: `${y}px`, zIndex: 8 });
-        break;
-      }
-    }
-  }
 
   useEffect(() => {
     if (!authorized) {
@@ -71,13 +37,6 @@ export default function SurprisePage() {
   }, [authorized, musicStartedAt]);
 
   if (!authorized) return null;
-  const noButton = (
-    <button className="surprise-no" style={noPosition || undefined}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") moveNo(event); }}
-      onPointerDown={(event) => { event.preventDefault(); moveNo(event); }}
-      onClick={moveNo}>No</button>
-  );
-
   return (
     <main className="surprise-page">
       <a className="surprise-back" href="./index.html">← Volver al expediente</a>
@@ -99,13 +58,7 @@ export default function SurprisePage() {
         <div className="surprise-actions">
           {stage < 0 ? (
             musicStartedAt === null && <p className="surprise-start-hint handwritten">Toca la página para comenzar ♡</p>
-          ) : stage < 3 ? (
-            <div className="surprise-answers" role="group" aria-label="Tu respuesta">
-              <button className={`primary ${answer === "yes" ? "answer-selected" : ""}`}
-                aria-pressed={answer === "yes"} onClick={() => setAnswer("yes")}>Sí</button>
-              {noPosition ? createPortal(noButton, document.body) : noButton}
-            </div>
-          ) : (
+          ) : stage < 3 ? null : (
             <button className="primary surprise-continue" onClick={() => { setPreviewOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Continuar</button>
           )}
         </div>

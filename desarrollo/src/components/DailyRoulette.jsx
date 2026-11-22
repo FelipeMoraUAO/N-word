@@ -67,7 +67,7 @@ export default function DailyRoulette() {
       <span className="eyebrow">UN POQUITO DE SUERTE CADA DÍA</span>
       <h2 id="roulette-title">La ruleta de los secretos</h2>
       <p>Diez sorpresas. Un giro al día.</p>
-      <p className="roulette-note" id="roulette-instructions">{spinning ? "La suerte está girando…" : used ? "Por hoy, la suerte ya eligió." : "Toca el corazón y deja que la suerte elija."}</p>
+      <p className="roulette-note" id="roulette-instructions">{spinning ? "La suerte está girando…" : used ? "Por hoy, la suerte ya eligió." : "Pulsa el botón GIRAR en el centro de la ruleta."}</p>
       <p className="roulette-reset">{used ? "Tu próximo giro: a medianoche, hora de Colombia." : "Un pequeño ritual, cada día."}</p>
       <div className="roulette-result" role="status" aria-live="polite">
         {spinning ? "Preparando tu sorpresa…" : spin?.reward ? <><span className="roulette-result-label">{used ? "TU SORPRESA DE HOY" : "TU ÚLTIMA SORPRESA"}</span><strong>{rouletteOptions[spin.index].label}</strong><p>Guardada en Recompensas, para cuando quieras.</p></> : used ? "Mañana te espera otra oportunidad." : "Hay algo bonito esperando por ti."}
@@ -76,10 +76,11 @@ export default function DailyRoulette() {
     </div>
     <div className="roulette-frame">
       <span className="roulette-pointer" aria-hidden="true">▼</span>
-      <div className="roulette-wheel" style={{ transform: `rotate(${rotation}deg)` }} aria-hidden="true">
+      <div className={`roulette-wheel${spinning ? " is-spinning" : ""}`} style={{ transform: `rotate(${rotation}deg)` }} aria-hidden="true">
         {rouletteOptions.map((option, index) => <span key={option.label} className="roulette-label" style={{ transform: `rotate(${index * 36 + 18}deg)` }}><span>{option.short}</span></span>)}
       </div>
-      <button type="button" className="roulette-hub" onClick={turn} disabled={used || spinning} aria-label={spinning ? "Girando la ruleta" : used ? "Giro de hoy utilizado" : "Girar la ruleta"} aria-describedby="roulette-instructions"><span aria-hidden="true">♡</span></button>
+      <button type="button" className={`roulette-hub${spinning ? " is-spinning" : ""}`} onClick={turn} disabled={used || spinning} aria-label={spinning ? "Girando la ruleta" : used ? "Giro de hoy utilizado" : "Girar la ruleta"} aria-describedby="roulette-instructions"><span aria-hidden="true">{spinning ? "…" : used ? "✓" : "GIRAR"}</span></button>
+      {!used && <span className="roulette-spin-hint" aria-hidden="true">TOCA AQUÍ</span>}
     </div>
     <details className="roulette-options"><summary>Descubre las 10 sorpresas</summary><ol>{rouletteOptions.map(option => <li key={option.label}>{option.label}</li>)}</ol><p>El calendario de Adviento es poco frecuente. La palabra secreta es la sorpresa más difícil de conseguir.</p></details>
   </section><Rewards storageKey={rewardsKey} spinKey={storageKey} version={rewardVersion} spinning={spinning} /></>;

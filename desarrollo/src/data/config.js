@@ -11,7 +11,7 @@ export const config = {
   name: "Natalia",
   // Cumpleaños: 29 de noviembre de 2026, a medianoche en Colombia (UTC-5).
   birthday: "2026-11-29T00:00:00-05:00",
-  finalCode: "NATALIA",
+  finalCode: "NTVAQCY",
   invitationCode: "MUÑECA",
   // Foto pendiente: guardala en public y escribe su ruta, p. ej. "./invitacion.jpg".
   invitationImage: "",

@@ -616,6 +616,16 @@
 .roulette-hub:not(:disabled):hover{background:#fbe9f0;box-shadow:0 0 0 5px #d9abc02b}
 .roulette-hub:not(:disabled):hover span{transform:scale(1.13)}
 .roulette-hub:focus-visible{outline:2px solid #a74c76;outline-offset:5px}
+.daily-roulette .roulette-hub{z-index:3;width:82px;height:82px;border:3px solid #fff;outline:1px solid #c98ba8;background:#a74c76;color:#fff;box-shadow:0 0 0 7px #a74c7624,0 5px 16px #703c5233;font:700 12px/1.1 system-ui,sans-serif;letter-spacing:.12em}
+.daily-roulette .roulette-hub:not(:disabled){animation:roulette-prompt 1.8s ease-in-out infinite}
+.roulette-hub:not(:disabled):hover{background:#873c5d;box-shadow:0 0 0 10px #a74c762e,0 6px 18px #703c5240}
+.roulette-hub:not(:disabled):hover span{transform:scale(1.06)}
+.daily-roulette .roulette-hub:disabled{width:72px;height:72px;font-size:20px;letter-spacing:0}
+.daily-roulette .roulette-hub.is-spinning{background:#703c52}
+.roulette-spin-hint{position:absolute;z-index:2;top:calc(50% + 53px);left:50%;transform:translateX(-50%);padding:5px 9px;border-radius:999px;background:#fffaf7;color:#874765;font:700 8px/1 system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 2px 8px #703c5220;pointer-events:none}
+.roulette-pointer{z-index:4;font-size:30px;top:-13px;color:#874765;filter:drop-shadow(0 2px 1px #fff)}
+.roulette-wheel.is-spinning{filter:saturate(1.08)}
+@keyframes roulette-prompt{0%,100%{box-shadow:0 0 0 6px #a74c761f,0 5px 16px #703c5230}50%{box-shadow:0 0 0 11px #a74c7635,0 5px 18px #703c5240}}
 .daily-roulette .roulette-hub:disabled{opacity:1;cursor:default;color:#b99aa7;background:#faf5f3}
 .roulette-result{margin-top:26px;padding:18px 0 0;border-top:1px solid #ead8df;border-radius:0;background:transparent;min-height:0;font-size:13px;color:#8b6c7a}
 .roulette-result-label{display:block;margin-bottom:8px;font-size:9px;letter-spacing:.18em;color:#a18290}
@@ -627,6 +637,7 @@
 .roulette-options>p{font-size:11px;line-height:1.7}
 @media(max-width:760px){.daily-roulette{grid-template-columns:1fr;padding:32px 4px;gap:30px}.roulette-copy{max-width:none}.roulette-frame{width:min(100%,300px)}.roulette-copy h2{font-size:32px}.roulette-copy .roulette-note{margin-top:18px}.roulette-options ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.roulette-hub,.roulette-hub span{transition:none}}
+@media(prefers-reduced-motion:reduce){.daily-roulette .roulette-hub:not(:disabled){animation:none}}
 
 /* Minimal rewards, matching the daily wheel. */
 .rewards-section{margin:-28px 0 64px;padding:40px;border:0;border-bottom:1px solid #ead8df;border-radius:0;background:transparent}
