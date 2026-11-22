@@ -930,6 +930,26 @@ input { font-size: 16px; min-height: 46px; }
 .invitation-plan p span { flex: 0 0 22px; text-align: center; }
 .invitation-letter .invitation-signoff { margin-top: 24px; text-align: center; color: #874765; font: italic 19px "Playfair Display", Georgia, serif; }
 .invitation-signoff span { padding-left: 5px; }
+.invitation-inline { max-width: 720px; }
+.invitation-inline h2 { color: #473a35; font: 500 clamp(28px, 4vw, 38px)/1.2 "Playfair Display", Georgia, serif; }
+.invitation-inline .preview-intro { color: #887a70; letter-spacing: .02em; }
+.invitation-inline .invitation-artwork { margin: 26px 0 30px; border: 0; border-radius: 4px; box-shadow: 0 12px 34px #44362920; background: #eee6dc; }
+.invitation-inline .invitation-artwork img { max-height: 430px; object-fit: cover; object-position: center 56%; }
+.invitation-inline .invitation-letter { max-width: 600px; color: #4e443d; }
+.invitation-inline .invitation-letter > p { font-size: 15px; line-height: 1.9; }
+.invitation-inline .invitation-quote { color: #7d685b; font-size: 19px; }
+.invitation-inline .invitation-plan { margin: 28px 0; padding: 20px 0; border: 0; border-top: 1px solid #d7c9b9; border-bottom: 1px solid #d7c9b9; border-radius: 0; background: transparent; }
+.invitation-inline .invitation-plan h3 { margin-bottom: 18px; text-align: left; color: #473a35; font-size: 23px; }
+.invitation-inline .invitation-plan p { display: grid; grid-template-columns: 92px 1fr; gap: 12px; margin: 14px 0; font-size: 14px; }
+.invitation-inline .invitation-plan .plan-label { color: #938070; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.invitation-inline .invitation-signoff { margin-top: 28px; color: #7d685b; }
+.invitation-inline .invitation-answer-prompt { color: #473a35; font-size: 23px; }
+.invitation-inline .invitation-answers { gap: 12px; }
+.invitation-inline .invitation-answers .primary { background: #596d5c; color: #fff; }
+.invitation-inline .invitation-answers .primary:hover { background: #46594a; }
+.invitation-inline .invitation-answers .surprise-no { border-color: #9d8c7c; background: transparent; color: #5b4c41; }
+.invitation-inline .invitation-accepted h3 { color: #596d5c; font: 500 25px "Playfair Display", Georgia, serif; }
+@media(max-width:600px){.invitation-inline .invitation-artwork img{max-height:260px}.invitation-inline .invitation-plan p{grid-template-columns:74px 1fr;gap:8px}.invitation-inline .invitation-letter>p{font-size:14px}}
 .invitation-accepted { margin-top: 24px; animation: surprise-appear .7s ease both; }
 .invitation-accepted h3 { font: 30px "Playfair Display", Georgia, serif; margin: 12px 0; }
 .invitation-accepted p { font-size: 14px; line-height: 1.8; }
