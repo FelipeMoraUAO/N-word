@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export default function EscapingNo() {
+export default function EscapingNo({ onChooseNo = () => {} }) {
   const [position, setPosition] = useState(null);
+  const [moves, setMoves] = useState(0);
   const buttonRef = useRef(null);
   const startRect = useRef(null);
   const animation = useRef(null);
@@ -27,6 +28,7 @@ export default function EscapingNo() {
     };
   }, []);
   function move(event) {
+    if (moves >= 10) return;
     if (performance.now() - lastMove.current < 300) return;
     const currentRect = event.currentTarget.getBoundingClientRect();
     const { width, height } = currentRect;
@@ -46,13 +48,14 @@ export default function EscapingNo() {
         startRect.current = currentRect;
         lastMove.current = performance.now();
         setPosition({ position: "fixed", left: `${x}px`, top: `${y}px`, zIndex: 8 });
+        setMoves((count) => count + 1);
         break;
       }
     }
   }
   const button = <button ref={buttonRef} className="surprise-no" style={position || undefined}
     onPointerEnter={(event) => { if (event.pointerType === "mouse") move(event); }}
-    onPointerDown={(event) => { event.preventDefault(); move(event); }}
-    onClick={move}>No</button>;
+    onPointerDown={(event) => { if (moves < 10) { event.preventDefault(); move(event); } }}
+    onClick={(event) => { if (moves >= 10) onChooseNo(); else move(event); }}>No</button>;
   return position ? <><span aria-hidden="true" style={{ display: "inline-block", width: 110, height: 48 }} />{createPortal(button, document.body)}</> : button;
 }

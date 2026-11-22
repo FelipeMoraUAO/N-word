@@ -9,6 +9,7 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
   const [unlocked, setUnlocked] = useState(initiallyUnlocked);
   const [error, setError] = useState("");
   const [accepted, setAccepted] = useState(false);
+  const [declined, setDeclined] = useState(false);
   useEffect(() => {
     if (inline) return;
     const previous = document.activeElement;
@@ -30,7 +31,7 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
       onCancel={inline ? undefined : onClose} onClick={inline ? undefined : (event) => { if (event.target === event.currentTarget) onClose(); }}>
       {!inline && <button className="close-button" onClick={onClose} aria-label="Cerrar invitación">×</button>}
       <span className="eyebrow">UNA SORPRESA SOLO PARA TI</span>
-      <h2 id="invitation-title">{unlocked ? "Tu invitación, Natalia ♡" : "Hay algo más para ti…"}</h2>
+      <h2 id="invitation-title">{unlocked ? "Tu invitación, Natalia" : "Hay algo más para ti…"}</h2>
       <p className="preview-intro">{unlocked ? "Un detalle aparte, preparado con mucho cariño." : "Puedes verla un poquito, pero su secreto espera un código especial."}</p>
       <div className={`invitation-artwork ${unlocked ? "is-revealed" : "is-sealed"}`}>
         <div className="invitation-artwork-inner" aria-hidden={!unlocked}>
@@ -52,29 +53,27 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
         <div className="invitation-unlocked" role="status">
           <div className="invitation-letter">
             <p className="invitation-quote">Hay momentos que se vuelven especiales por el lugar, y otros por la persona con quien los compartes.</p>
-            <p>Natalia, quiero invitarte a una cita romántica en un lugar muy bonito, donde podamos disfrutar de una buena cena, ver el atardecer y, sobre todo, compartir un momento solo para nosotros. 🌷</p>
+            <p>Natalia, quiero invitarte a una cita romántica en un lugar muy bonito, donde podamos disfrutar de una buena cena, ver el atardecer y, sobre todo, compartir un momento solo para nosotros.</p>
             <div className="invitation-plan">
-              <h3>Nuestro plan</h3>
-              <p><span aria-hidden="true">📍</span> Un Jardín en el Cielo — Cali</p>
-              <p><span aria-hidden="true">📅</span> Domingo, 6 de diciembre de 2026</p>
-              <p><span aria-hidden="true">🕔</span> 5:00 p. m.</p>
-              <p><span aria-hidden="true">🌅</span> Una cena, un atardecer y tu compañía.</p>
+              <h3>Plan</h3>
+              <p><span className="plan-label">Lugar</span><span>Un Jardín en el Cielo — Cali</span></p>
+              <p><span className="plan-label">Fecha</span><span>Domingo, 6 de diciembre de 2026</span></p>
+              <p><span className="plan-label">Hora</span><span>5:00 p. m.</span></p>
+              <p><span className="plan-label">La idea</span><span>Una cena, un atardecer y tu compañía.</span></p>
             </div>
             <p>No necesito una ocasión especial para querer compartir algo bonito contigo. Esta vez simplemente quiero invitarte a crear otro recuerdo juntos.</p>
-            <p className="invitation-signoff">Con mucho cariño <span aria-hidden="true">♡</span></p>
+            <p className="invitation-signoff">Con mucho cariño</p>
           </div>
-          {accepted ? (
+          {accepted || declined ? (
             <div className="invitation-accepted">
-              <span className="celebration" aria-hidden="true">♡ ✧ ♡</span>
-              <h3>¡Es una cita! ♡</h3>
-              <p>{config.celebration}</p>
+              {accepted ? <><h3>¡Es una cita!</h3><p>{config.celebration}</p></> : <><h3>Gracias por decírmelo</h3><p>Gracias por leer mi invitación y responder con sinceridad.</p></>}
             </div>
           ) : (
             <>
-              <p className="invitation-answer-prompt">¿Me acompañas? ♡</p>
+              <p className="invitation-answer-prompt">¿Me acompañas?</p>
               <div className="invitation-answers" role="group" aria-label="Respuesta a la invitación final">
                 <button className="primary" onClick={() => setAccepted(true)}>Sí</button>
-                <EscapingNo />
+                <EscapingNo onChooseNo={() => setDeclined(true)} />
               </div>
             </>
           )}
