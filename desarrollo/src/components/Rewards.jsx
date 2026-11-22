@@ -4,15 +4,67 @@ import { redeemReward } from "../lib/roulette";
 
 const dateLabel = value => new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", dateStyle: "long", timeStyle: "short" }).format(new Date(value));
 
+function createReceiptImage(reward) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 760;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fffaf7";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = "#e6bdce";
+  context.lineWidth = 3;
+  context.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+  context.textAlign = "center";
+  context.fillStyle = "#a36e84";
+  context.font = "600 24px Arial, sans-serif";
+  context.fillText("COMPROBANTE DE CANJE", 600, 145);
+  context.fillStyle = "#703c52";
+  context.font = "48px Georgia, serif";
+  context.fillText("¡Ahora te toca cumplir!", 600, 250);
+  context.strokeStyle = "#ead8df";
+  context.beginPath();
+  context.moveTo(150, 300);
+  context.lineTo(1050, 300);
+  context.stroke();
+  context.fillStyle = "#785b68";
+  context.font = "28px Arial, sans-serif";
+  context.fillText(`${config.name} canjeó esta recompensa:`, 600, 370);
+  context.fillStyle = "#703c52";
+  context.font = "40px Georgia, serif";
+  context.fillText(reward.label, 600, 465, 1000);
+  context.fillStyle = "#785b68";
+  context.font = "23px Arial, sans-serif";
+  context.fillText(dateLabel(reward.redeemedAt), 600, 555);
+  context.fillStyle = "#a36e84";
+  context.font = "22px Arial, sans-serif";
+  context.fillText("Proyecto N · Con mucho cariño", 600, 650);
+  return new Promise((resolve) => canvas.toBlob((blob) => {
+    resolve(blob ? new File([blob], "comprobante-de-canje.png", { type: "image/png" }) : null);
+  }, "image/png"));
+}
+
 function Receipt({ reward, onClose }) {
   const dialog = useRef(null);
-  const whatsappText = encodeURIComponent(`Hola Andrés, soy ${config.name}. Canjeé la recompensa «${reward.label}» el ${dateLabel(reward.redeemedAt)}. Te comparto mi comprobante.`);
-  const whatsappUrl = `https://wa.me/573176158834?text=${whatsappText}`;
+  const [shareFile, setShareFile] = useState(null);
   useEffect(() => {
     const previous = document.activeElement;
     dialog.current.showModal();
-    return () => previous?.focus();
-  }, []);
+    let active = true;
+    createReceiptImage(reward).then((file) => { if (active) setShareFile(file); });
+    return () => { active = false; previous?.focus(); };
+  }, [reward]);
+  async function claim() {
+    const text = `Hola Andrés, canjeé «${reward.label}». Te envío el comprobante.`;
+    if (shareFile && navigator.share && navigator.canShare?.({ files: [shareFile] })) {
+      try {
+        await navigator.share({ files: [shareFile], title: "Comprobante de canje", text });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    window.open(`https://wa.me/573176158834?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  }
   return <dialog ref={dialog} className="clue-modal reward-receipt" aria-labelledby="receipt-title" onCancel={onClose}>
     <button className="close-button" aria-label="Cerrar" onClick={onClose}>×</button>
     <span className="eyebrow">COMPROBANTE DE CANJE</span>
@@ -22,8 +74,8 @@ function Receipt({ reward, onClose }) {
     <div className="receipt-prize">{reward.label}</div>
     {reward.index === 9 && <p>La palabra secreta es: <strong>{config.invitationCode}</strong>. Úsala para desbloquear la pregunta final.</p>}
     <p><strong>¡Andrés, hazte cargo!</strong> Te toca cumplir esta recompensa con mucho cariño. ♡</p>
-    <p>Abre WhatsApp con los datos del premio listos. Si quieres, puedes adjuntar una captura antes de enviarlo.</p>
-    <a className="primary receipt-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
+    <p>En móviles compatibles, comparte el comprobante como imagen: elige WhatsApp y luego el chat de Andrés. Si no, se abrirá WhatsApp con el mensaje listo.</p>
+    <button className="primary receipt-whatsapp" type="button" onClick={claim}>Reclamar</button>
     <button className="primary" onClick={onClose}>Cerrar comprobante</button>
   </dialog>;
 }
