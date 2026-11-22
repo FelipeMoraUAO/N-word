@@ -1025,3 +1025,5 @@ input { font-size: 16px; min-height: 46px; }
   .invitation-preview h2 { font-size: 26px; }
   .invitation-placeholder { min-height: 280px; }
 }
+
+.invitation-ready-hint{margin:8px 0 12px;color:#a64d78;font-size:13px;font-style:italic;line-height:1.5}

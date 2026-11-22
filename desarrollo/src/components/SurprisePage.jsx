@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import InvitationPreview from "./InvitationPreview";
 import { config } from "../data/config";
+import useSubtleReveal from "../lib/useSubtleReveal";
 
 export default function SurprisePage() {
+  useSubtleReveal();
   const [authorized] = useState(() => {
     try { return sessionStorage.getItem(`${config.storageKey}:question-access`) === "unlocked"; }
     catch { return false; }

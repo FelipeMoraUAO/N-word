@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export default function EscapingNo({ onChooseNo = () => {} }) {
+export default function EscapingNo({ onChooseNo = () => {}, onSettled = () => {} }) {
   const [position, setPosition] = useState(null);
   const [moves, setMoves] = useState(0);
   const buttonRef = useRef(null);
@@ -47,8 +47,12 @@ export default function EscapingNo({ onChooseNo = () => {} }) {
       if (!overlaps && !nearPointer) {
         startRect.current = currentRect;
         lastMove.current = performance.now();
-        setPosition({ position: "fixed", left: `${x}px`, top: `${y}px`, zIndex: 8 });
-        setMoves((count) => count + 1);
+        const nextMove = moves + 1;
+        setMoves(nextMove);
+        if (nextMove >= 10) {
+          onSettled();
+          setPosition(null);
+        } else setPosition({ position: "fixed", left: `${x}px`, top: `${y}px`, zIndex: 8 });
         break;
       }
     }

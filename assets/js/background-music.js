@@ -1,8 +1,9 @@
 // Reproductor independiente: permanece activo al abrir pistas y la invitacion.
 const musicScript = document.currentScript;
 const audio = new Audio(new URL(musicScript.dataset.track || '../audio/background-music.mp3?v=2', musicScript.src).href);
+const initialVolume = Math.min(100, Math.max(0, Number(musicScript.dataset.volume ?? 15))) / 100;
 audio.loop = true;
-audio.volume = 0.15;
+audio.volume = initialVolume;
 audio.preload = 'metadata';
 audio.autoplay = false;
 audio.setAttribute('playsinline', '');
@@ -26,11 +27,11 @@ slider.type = 'range';
 slider.min = '0';
 slider.max = '100';
 slider.step = '1';
-slider.value = '15';
-slider.setAttribute('aria-valuetext', '15 por ciento');
+slider.value = String(Math.round(initialVolume * 100));
+slider.setAttribute('aria-valuetext', `${Math.round(initialVolume * 100)} por ciento`);
 const output = document.createElement('output');
 output.htmlFor = 'music-volume';
-output.textContent = '15 %';
+output.textContent = `${Math.round(initialVolume * 100)} %`;
 const status = document.createElement('p');
 status.setAttribute('role', 'status');
 status.style.cssText = 'font:12px/1.5 system-ui,sans-serif;margin:8px 0 0;';
@@ -52,7 +53,7 @@ document.head.append(style);
 document.body.append(controls);
 let audioContext;
 let gainNode;
-let volume = 0.15;
+let volume = initialVolume;
 let hasInteracted = false;
 function setPanel(open) {
   panel.hidden = !open;

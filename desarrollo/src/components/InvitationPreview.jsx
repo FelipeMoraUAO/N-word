@@ -10,6 +10,7 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
   const [error, setError] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [declined, setDeclined] = useState(false);
+  const [noReady, setNoReady] = useState(false);
   useEffect(() => {
     if (inline) return;
     const previous = document.activeElement;
@@ -71,9 +72,10 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
           ) : (
             <>
               <p className="invitation-answer-prompt">¿Me acompañas?</p>
+              {noReady && <p className="invitation-ready-hint">Ahora sí, decide jajaja</p>}
               <div className="invitation-answers" role="group" aria-label="Respuesta a la invitación final">
                 <button className="primary" onClick={() => setAccepted(true)}>Sí</button>
-                <EscapingNo onChooseNo={() => setDeclined(true)} />
+                <EscapingNo onChooseNo={() => setDeclined(true)} onSettled={() => setNoReady(true)} />
               </div>
             </>
           )}
