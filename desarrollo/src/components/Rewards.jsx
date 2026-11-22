@@ -6,6 +6,8 @@ const dateLabel = value => new Intl.DateTimeFormat("es-CO", { timeZone: "America
 
 function Receipt({ reward, onClose }) {
   const dialog = useRef(null);
+  const whatsappText = encodeURIComponent(`Hola Andrés, soy ${config.name}. Canjeé la recompensa «${reward.label}» el ${dateLabel(reward.redeemedAt)}. Te comparto mi comprobante.`);
+  const whatsappUrl = `https://wa.me/573176158834?text=${whatsappText}`;
   useEffect(() => {
     const previous = document.activeElement;
     dialog.current.showModal();
@@ -20,7 +22,8 @@ function Receipt({ reward, onClose }) {
     <div className="receipt-prize">{reward.label}</div>
     {reward.index === 9 && <p>La palabra secreta es: <strong>{config.invitationCode}</strong>. Úsala para desbloquear la pregunta final.</p>}
     <p><strong>¡Andrés, hazte cargo!</strong> Te toca cumplir esta recompensa con mucho cariño. ♡</p>
-    <p>Toma una captura de esta ventana y envíamela para reclamar tu premio.</p>
+    <p>Abre WhatsApp con los datos del premio listos. Si quieres, puedes adjuntar una captura antes de enviarlo.</p>
+    <a className="primary receipt-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
     <button className="primary" onClick={onClose}>Cerrar comprobante</button>
   </dialog>;
 }
@@ -66,7 +69,7 @@ export default function Rewards({ storageKey, spinKey, version, spinning }) {
     <span className="eyebrow">PEQUEÑAS PROMESAS PARA TI</span>
     <h2 id="rewards-title">Recompensas</h2>
     <p>Pequeños planes, para cuando tú quieras.</p>
-    <p className="roulette-note">Canjea tu premio y envíame una captura del comprobante.</p>
+    <p className="roulette-note">Después de canjear, envíame una captura del comprobante para reclamar tu premio.</p>
     <h3>Por disfrutar ({spinning ? "…" : available.length})</h3>
     {spinning ? <p>Tu nueva recompensa está por revelarse…</p> : available.length ? <ul className="rewards-list">{available.map(reward => row(reward, false))}</ul> : <p className="rewards-empty">Aquí te esperan tus próximos premios. Prueba tu suerte en la ruleta. ♡</p>}
     {redeemed.length > 0 && <details className="rewards-history"><summary>Premios canjeados ({redeemed.length})</summary><ul className="rewards-list">{redeemed.map(reward => row(reward, true))}</ul></details>}

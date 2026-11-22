@@ -667,3 +667,5 @@
 .reward-receipt .primary:hover{background:#f8edf2;transform:none}
 @media(max-width:600px){.rewards-section{padding:32px 4px}.rewards-section h2{font-size:32px}.rewards-list li{flex-direction:row;align-items:center;gap:16px;padding:20px 0}.rewards-list strong{font-size:18px}.rewards-list button{width:auto}.rewards-list .primary,.rewards-list .reward-view{padding:9px 13px;font-size:11px}.rewards-history .rewards-list li{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.rewards-list .primary,.rewards-list .reward-view{transition:none}}
+
+.reward-receipt .receipt-whatsapp{display:flex;width:100%;margin:10px 0;text-decoration:none}

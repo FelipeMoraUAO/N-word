@@ -947,7 +947,7 @@ input { font-size: 16px; min-height: 46px; }
 .invitation-inline .invitation-answers { gap: 12px; }
 .invitation-inline .invitation-answers .primary { background: #a83970; color: #fff7fb; }
 .invitation-inline .invitation-answers .primary:hover { background: #8b2659; }
-.invitation-inline .invitation-answers .surprise-no { border-color: #9d8c7c; background: transparent; color: #5b4c41; }
+.invitation-inline .invitation-answers .surprise-no { border-color: #c993af; background: #fff7fa; color: #92516e; }
 .invitation-inline .invitation-accepted h3 { color: #a83970; font: 500 25px "Playfair Display", Georgia, serif; }
 @media(max-width:600px){.invitation-inline .invitation-artwork img{max-height:260px}.invitation-inline .invitation-plan p{grid-template-columns:74px 1fr;gap:8px}.invitation-inline .invitation-letter>p{font-size:14px}}
 .invitation-accepted { margin-top: 24px; animation: surprise-appear .7s ease both; }
