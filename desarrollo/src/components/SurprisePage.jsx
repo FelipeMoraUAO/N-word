@@ -52,7 +52,7 @@ export default function SurprisePage() {
             {stage >= 1 && <p className="surprise-line">Si tú, ¿quieres ser mi…?</p>}
           </div>
           <div className="surprise-joke-slot">
-            {stage >= 2 && <p className="surprise-joke handwritten">Mi cita ♡</p>}
+            {stage >= 2 && <p className="surprise-joke handwritten">JAJAJAJAJAJAJAJAJAJAJA</p>}
           </div>
         </div>
         <div className="surprise-actions">

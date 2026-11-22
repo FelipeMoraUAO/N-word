@@ -50,8 +50,19 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
       </div>
       {unlocked ? (
         <div className="invitation-unlocked" role="status">
-          <p>♡ Invitación desbloqueada</p>
-          {!config.invitationImage && <p className="hint">Pronto encontrarás aquí tu invitación.</p>}
+          <div className="invitation-letter">
+            <p className="invitation-quote">Hay momentos que se vuelven especiales por el lugar, y otros por la persona con quien los compartes.</p>
+            <p>Natalia, quiero invitarte a una cita romántica en un lugar muy bonito, donde podamos disfrutar de una buena cena, ver el atardecer y, sobre todo, compartir un momento solo para nosotros. 🌷</p>
+            <div className="invitation-plan">
+              <h3>Nuestro plan</h3>
+              <p><span aria-hidden="true">📍</span> Un Jardín en el Cielo — Cali</p>
+              <p><span aria-hidden="true">📅</span> Domingo, 6 de diciembre de 2026</p>
+              <p><span aria-hidden="true">🕔</span> 5:00 p. m.</p>
+              <p><span aria-hidden="true">🌅</span> Una cena, un atardecer y tu compañía.</p>
+            </div>
+            <p>No necesito una ocasión especial para querer compartir algo bonito contigo. Esta vez simplemente quiero invitarte a crear otro recuerdo juntos.</p>
+            <p className="invitation-signoff">Con mucho cariño <span aria-hidden="true">♡</span></p>
+          </div>
           {accepted ? (
             <div className="invitation-accepted">
               <span className="celebration" aria-hidden="true">♡ ✧ ♡</span>
@@ -60,7 +71,7 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
             </div>
           ) : (
             <>
-              <p className="invitation-answer-prompt">¿Aceptas la invitación?</p>
+              <p className="invitation-answer-prompt">¿Me acompañas? ♡</p>
               <div className="invitation-answers" role="group" aria-label="Respuesta a la invitación final">
                 <button className="primary" onClick={() => setAccepted(true)}>Sí</button>
                 <EscapingNo />

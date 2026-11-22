@@ -14,7 +14,7 @@ export const clues = [
     type: "polaroid",
     requires: [],
     locked: true,
-    unlockAt: "2026-11-08T00:00:00-05:00",
+    unlockAt: "2026-11-29T00:00:00-05:00",
     content:
       "Dos llaveros, una sola argolla: el código de Spotify de “22” de Taylor Swift y unas gafas de corazón inspiradas en la canción. Un pequeño regalo para dar comienzo a esta historia.",
     success: "La primera pieza ya está en su lugar.",
@@ -28,7 +28,7 @@ export const clues = [
     description: "Hay algo entre estas páginas…",
     type: "note",
     requires: ["inicio"],
-    unlockAt: "2026-11-13T00:00:00-05:00",
+    unlockAt: "2026-11-29T00:00:00-05:00",
     locked: true,
     content:
       "Acertijo de ejemplo: tengo hojas, pero no soy un árbol. Guardo historias, pero no puedo hablar. ¿Qué soy?",
@@ -43,7 +43,7 @@ export const clues = [
     description: "Destino: un próximo recuerdo.",
     type: "postcard",
     requires: ["diario"],
-    unlockAt: "2026-11-18T00:00:00-05:00",
+    unlockAt: "2026-11-29T00:00:00-05:00",
     locked: true,
     content:
       "Aquí puedes añadir una pista sobre un lugar, una canción o una futura aventura. Este paisaje es solo un marcador de posición.",
@@ -58,7 +58,7 @@ export const clues = [
     description: "Una carta con destinataria especial.",
     type: "envelope",
     requires: ["postal"],
-    unlockAt: "2026-11-23T00:00:00-05:00",
+    unlockAt: "2026-11-29T00:00:00-05:00",
     locked: true,
     content:
       "Carta de ejemplo: hay detalles pequeños capaces de volver extraordinario un día. Reemplaza estas líneas por tu mensaje personal para Natalia.",
@@ -73,7 +73,7 @@ export const clues = [
     description: "El secreto está a un corazón de distancia.",
     type: "symbol",
     requires: ["sobre"],
-    unlockAt: "2026-11-27T00:00:00-05:00",
+    unlockAt: "2026-11-29T00:00:00-05:00",
     locked: true,
     content:
       "Último acertijo de ejemplo: aparece de noche y brilla en el cielo. Completa la palabra: E S T R _ L L A.",
