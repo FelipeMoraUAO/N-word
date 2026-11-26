@@ -1,4 +1,6 @@
 export const config = {
+  // Actívalo manualmente solo para previsualizar; la fecha real se toma de birthday.
+  birthdayVersionPreview: false,
   // Cambia a false para restaurar los bloqueos por fecha y progreso.
   unlockAllEvidence: false,
   // Respuesta provisional de la Evidencia 1; cambia solo este valor.
