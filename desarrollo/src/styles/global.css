@@ -590,6 +590,13 @@ footer button {
 .success p {
   color: #9c3566;
 }
+.clue-riddle-actions { display: grid; gap: 9px; margin-top: 20px; }
+.clue-riddle-actions .primary, .clue-riddle-actions .secondary { width: 100%; }
+.clue-riddle-actions .secondary { border: 1px solid #e5c1d1; border-radius: 8px; padding: 12px 16px; color: #8e526e; background: #fff8fb; font: inherit; font-weight: 600; cursor: pointer; }
+.clue-give-up-screen { min-height: 230px; display: grid; align-content: center; text-align: center; margin-top: 22px; padding: 22px; border: 1px solid #ebcad8; border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, #fff 0, #fff8fb 72%); box-shadow: inset 0 1px #fff, 0 12px 28px #703c5210; animation: page-rise-in .6s cubic-bezier(.2,.8,.25,1) both; }
+.clue-give-up-screen p { margin: 0 auto 16px; max-width: 330px; color: #713e58; font: italic 24px/1.45 Georgia, serif; }
+.clue-give-up-screen .primary { margin-top: 0; }
+@media(prefers-reduced-motion:reduce) { .clue-give-up-screen { animation: none; } }
 .back-button {
   position: absolute;
   top: 28px;
@@ -884,6 +891,13 @@ input { font-size: 16px; min-height: 46px; }
 .no-button, footer button { min-height: 44px; }
 .brand { flex-wrap: wrap; }
 .clue-modal { max-height: 85svh; overscroll-behavior: contain; }
+.clue-modal-content { white-space: pre-line; }
+.clue-cinema-ticket { margin: 20px 0; padding: 13px; overflow: hidden; border: 1px solid #ebcad8; border-radius: 17px; background: linear-gradient(145deg, #fff9fb, #f8eaf1); box-shadow: 0 10px 28px #703c5216, inset 0 1px #fff; }
+.clue-cinema-ticket img { display: block; width: 100%; height: auto; max-height: 34svh; object-fit: contain; }
+.clue-cinema-ticket figcaption { margin-top: 8px; color: #8e6779; font: italic 13px/1.5 Georgia,serif; text-align: center; }
+.clue-cinema-reveal .clue-cinema-ticket { animation: cinema-ticket-arrive .9s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes cinema-ticket-arrive { 0% { opacity: 0; filter: blur(6px); transform: translateY(24px) scale(.92) rotate(-2deg); } 65% { opacity: 1; filter: blur(0); transform: translateY(-3px) scale(1.015) rotate(.5deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@media(prefers-reduced-motion:reduce) { .clue-cinema-reveal .clue-cinema-ticket { animation:none; } }
 @media (hover: none) {
   .primary:hover { transform: none; }
   .clue-card.unlocked:hover { transform: rotate(0); }

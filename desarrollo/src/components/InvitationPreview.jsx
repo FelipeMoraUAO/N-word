@@ -57,7 +57,7 @@ export default function InvitationPreview({ onClose, initiallyUnlocked = false, 
             <p>Natalia, quiero invitarte a una cita romántica en un lugar muy bonito, donde podamos disfrutar de una buena cena, ver el atardecer y, sobre todo, compartir un momento solo para nosotros.</p>
             <div className="invitation-plan">
               <h3>Plan</h3>
-              <p><span className="plan-label">Lugar</span><span>Un Jardín en el Cielo — Cali</span></p>
+              <p><span className="plan-label">Lugar</span><span>Desconocido</span></p>
               <p><span className="plan-label">Fecha</span><span>Domingo, 6 de diciembre de 2026</span></p>
               <p><span className="plan-label">Hora</span><span>5:00 p. m.</span></p>
               <p><span className="plan-label">La idea</span><span>Una cena, un atardecer y tu compañía.</span></p>

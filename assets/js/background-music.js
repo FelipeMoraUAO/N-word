@@ -55,6 +55,7 @@ let audioContext;
 let gainNode;
 let volume = initialVolume;
 let hasInteracted = false;
+let pausedForTurntable = false;
 function setPanel(open) {
   panel.hidden = !open;
   volumeButton.setAttribute('aria-expanded', String(open));
@@ -121,7 +122,8 @@ function play(interactive = false) {
   }
   catch (error) { reportError(error); }
 }
-function beginExperience() {
+function beginExperience(event) {
+  if (event?.target instanceof Element && event.target.closest('.birthday-turntable')) return;
   // El audio comienza sin esperar animaciones ni promesas, dentro del toque.
   play(true);
   hasInteracted = true;
@@ -130,10 +132,37 @@ document.addEventListener('click', beginExperience, { capture: true });
 window.addEventListener('proyecto-n:request-music', beginExperience);
 document.addEventListener('touchend', beginExperience, { passive: true, capture: true });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' || event.key === ' ') beginExperience();
+  if (event.key === 'Enter' || event.key === ' ') beginExperience(event);
+});
+window.addEventListener('proyecto-n:pause-background-music', () => {
+  pausedForTurntable = hasInteracted && !audio.paused;
+  if (!audio.paused && gainNode && audioContext?.state === 'running') {
+    const now = audioContext.currentTime;
+    gainNode.gain.cancelScheduledValues(now);
+    gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+    gainNode.gain.linearRampToValueAtTime(0, now + 1.4);
+    window.setTimeout(() => {
+      if (pausedForTurntable) audio.pause();
+    }, 1450);
+  } else if (!audio.paused) audio.pause();
+});
+window.addEventListener('proyecto-n:resume-background-music', () => {
+  if (!pausedForTurntable) return;
+  pausedForTurntable = false;
+  if (!document.hidden) {
+    if (gainNode && audioContext?.state === 'running') {
+      gainNode.gain.cancelScheduledValues(audioContext.currentTime);
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+    }
+    play();
+    if (gainNode && audioContext?.state === 'running') {
+      const now = audioContext.currentTime;
+      gainNode.gain.linearRampToValueAtTime(volume, now + 1.5);
+    }
+  }
 });
 document.addEventListener('visibilitychange', () => {
-  if (hasInteracted && !document.hidden) play();
+  if (hasInteracted && !pausedForTurntable && !document.hidden) play();
 });
 audio.addEventListener('error', () => {
   status.hidden = false;

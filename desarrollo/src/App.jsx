@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { config } from "./data/config";
 import { clues } from "./data/clues";
-import { isEvidenceAvailable, validateProgress } from "./lib/game";
+import { isEvidencePreview, isUnlocked, validateProgress } from "./lib/game";
 import Countdown from "./components/Countdown";
 import MysteryBoard from "./components/MysteryBoard";
 import ClueModal from "./components/ClueModal";
@@ -122,7 +122,7 @@ function loadProgress() {
   try {
     return validateProgress(
       JSON.parse(localStorage.getItem(`${config.storageKey}:evidence-codes:v1`)),
-    ).filter(id => id !== "inicio" || localStorage.getItem(`${config.storageKey}:first-evidence-answer`) === config.firstEvidenceAnswer);
+    );
   } catch {
     return [];
   }
@@ -130,12 +130,13 @@ function loadProgress() {
 export default function App() {
   const [entered, setEntered] = useState(false);
   const birthdayMode = useBirthdayMode();
+  const evidencePreview = isEvidencePreview() && !birthdayMode;
   return entered
-    ? <MysteryExperience birthdayMode={birthdayMode} />
+    ? <MysteryExperience birthdayMode={birthdayMode} evidencePreview={evidencePreview} />
     : <WelcomeScreen birthdayMode={birthdayMode} onEnter={() => setEntered(true)} />;
 }
 
-function MysteryExperience({ birthdayMode }) {
+function MysteryExperience({ birthdayMode, evidencePreview }) {
   useSubtleReveal();
   const [solved, setSolved] = useState(loadProgress);
   const [evidenceAccess, setEvidenceAccess] = useState(() => {
@@ -148,19 +149,22 @@ function MysteryExperience({ birthdayMode }) {
   const [activeClue, setActiveClue] = useState(null);
   const [storageError, setStorageError] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const canOpenEvidence = evidenceAccess || evidencePreview;
   useEffect(() => {
     try {
-      localStorage.setItem(`${config.storageKey}:evidence-codes:v1`, JSON.stringify(solved));
-      if (evidenceAccess) {
-        localStorage.setItem(`${config.storageKey}:evidence-access`, config.evidenceAnswer);
-      } else {
-        localStorage.removeItem(`${config.storageKey}:evidence-access`);
+      if (!evidencePreview) {
+        localStorage.setItem(`${config.storageKey}:evidence-codes:v1`, JSON.stringify(solved));
+        if (evidenceAccess) {
+          localStorage.setItem(`${config.storageKey}:evidence-access`, config.evidenceAnswer);
+        } else {
+          localStorage.removeItem(`${config.storageKey}:evidence-access`);
+        }
       }
       setStorageError(false);
     } catch {
       setStorageError(true);
     }
-  }, [solved, evidenceAccess]);
+  }, [solved, evidenceAccess, evidencePreview]);
   useEffect(() => {
     document.title = birthdayMode
       ? `¡Feliz cumpleaños, ${config.name}! · Proyecto N`
@@ -173,10 +177,7 @@ function MysteryExperience({ birthdayMode }) {
   }, []);
   function solve(id) {
     const clue = clues.find((item) => item.id === id);
-    if (evidenceAccess && clue && isEvidenceAvailable(clue)) {
-      if (id === "inicio") {
-        try { localStorage.setItem(`${config.storageKey}:first-evidence-answer`, config.firstEvidenceAnswer); } catch { setStorageError(true); }
-      }
+    if (canOpenEvidence && clue && isUnlocked(clue, solved)) {
       setSolved((current) =>
         current.includes(id) ? current : [...current, id],
       );
@@ -269,11 +270,11 @@ function MysteryExperience({ birthdayMode }) {
             poquito más.
           </p>
           <MysteryBoard
-            evidenceAccess={evidenceAccess}
+            evidenceAccess={canOpenEvidence}
             onUnlock={() => setEvidenceAccess(true)}
             solved={solved}
             onOpen={(clue) => {
-              if (evidenceAccess && isEvidenceAvailable(clue)) setActiveClue(clue);
+              if (canOpenEvidence && isUnlocked(clue, solved)) setActiveClue(clue);
             }}
           />
           <div className="board-caption">

@@ -8,7 +8,7 @@ export const normalize = (value) =>
     .toUpperCase();
 export function isUnlocked(clue, solved, now = Date.now(), unlockAll = config.unlockAllEvidence) {
   if (unlockAll) return true;
-  const dateReady = !clue.unlockAt || now >= new Date(clue.unlockAt).getTime();
+  const dateReady = isEvidencePreview(now) || !clue.unlockAt || now >= new Date(clue.unlockAt).getTime();
   return dateReady && clue.requires.every((id) => solved.includes(id));
 }
 export function validateProgress(value, now = Date.now()) {
@@ -38,7 +38,12 @@ export function remainingUntil(date, now = Date.now()) {
   };
 }
 
+export function isEvidencePreview(now = Date.now()) {
+  const birthdayStart = new Date(config.birthday).getTime();
+  return config.evidencePreview && Number.isFinite(birthdayStart) && now < birthdayStart;
+}
+
 // Medianoche en America/Bogota se expresa con el desplazamiento UTC-5.
 export function isEvidenceAvailable(clue, now = Date.now()) {
-  return (clue.id === "inicio" && config.firstEvidencePreview) || !clue.unlockAt || now >= new Date(clue.unlockAt).getTime();
+  return isEvidencePreview(now) || (clue.id === "inicio" && config.firstEvidencePreview) || !clue.unlockAt || now >= new Date(clue.unlockAt).getTime();
 }

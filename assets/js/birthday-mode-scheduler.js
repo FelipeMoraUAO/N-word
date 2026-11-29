@@ -4,6 +4,9 @@
   if (!Number.isFinite(startsAt)) return;
 
   const previewOverride = document.querySelector('meta[name="birthday-preview"]')?.content === "true";
+  if (previewOverride && Date.now() < startsAt) {
+    window.setTimeout(() => window.location.reload(), startsAt - Date.now());
+  }
 
   let activated = false;
   let timer;
@@ -13,11 +16,11 @@
 
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "./assets/css/birthday-preview.css?v=33";
+    stylesheet.href = "./assets/css/birthday-preview.css?v=46";
     document.head.append(stylesheet);
 
     const preview = document.createElement("script");
-    preview.src = "./assets/js/birthday-preview.js?v=33";
+    preview.src = "./assets/js/birthday-preview.js?v=45";
     document.body.append(preview);
   };
 

@@ -2,7 +2,7 @@ import EvidenceGate from "./EvidenceGate";
 import ClueCard from "./ClueCard";
 import { useEffect, useState } from "react";
 import { clues } from "../data/clues";
-import { isEvidenceAvailable } from "../lib/game";
+import { isUnlocked } from "../lib/game";
 export default function MysteryBoard({ solved, onOpen, evidenceAccess = false, onUnlock }) {
   const [unlocking, setUnlocking] = useState(false);
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function MysteryBoard({ solved, onOpen, evidenceAccess = false, o
             key={clue.id}
             clue={clue}
             index={index}
-            unlocked={evidenceAccess && isEvidenceAvailable(clue, now)}
+            unlocked={evidenceAccess && isUnlocked(clue, solved, now)}
             solved={solved.includes(clue.id)}
             onOpen={onOpen}
           />

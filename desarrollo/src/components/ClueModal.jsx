@@ -5,6 +5,7 @@ export default function ClueModal({ clue, solved, onSolve, onClose }) {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [accessVerified, setAccessVerified] = useState(false);
+  const [gaveUp, setGaveUp] = useState(false);
   const needsAccessCode = Boolean(clue.accessCode) && !accessVerified;
   useEffect(() => {
     const previous = document.activeElement;
@@ -27,7 +28,7 @@ export default function ClueModal({ clue, solved, onSolve, onClose }) {
       setError("");
       return;
     }
-    if (!clue.code || normalize(answer) !== normalize(clue.code)) {
+    if (clue.code && normalize(answer) !== normalize(clue.code)) {
       setError(clue.question ? "Todavía no es esa palabra. Escucha de nuevo e inténtalo otra vez." : "El código no coincide. Inténtalo de nuevo.");
       return;
     }
@@ -55,12 +56,34 @@ export default function ClueModal({ clue, solved, onSolve, onClose }) {
         {solved && !needsAccessCode ? "♡" : "✧"}
       </span>
       <h2>{clue.title}</h2>
-      <p>{needsAccessCode ? "Introduce el código que acompaña el regalo que encontraste para continuar." : clue.question && !solved ? clue.prompt : clue.content}</p>
-      {solved && !needsAccessCode ? (
-        <div className="success" role="status">
+      <p className="clue-modal-content">{needsAccessCode ? "Introduce el código que acompaña el regalo que encontraste para continuar." : clue.question && !solved ? clue.prompt : clue.content}</p>
+      {clue.giveUpMessage && gaveUp ? (
+        <div className="clue-give-up-screen" role="status">
+          <p>{clue.giveUpMessage}</p>
+          <button className="primary" onClick={() => { onSolve(clue.id); onClose(); }}>
+            {clue.nextButtonLabel || "Seguir al siguiente misterio"}
+          </button>
+        </div>
+      ) : solved && !needsAccessCode ? (
+        <div className={`success${clue.revealImage ? " clue-cinema-reveal" : ""}`} role="status">
           <p>✓ {clue.success}</p>
+          {clue.revealImage && (
+            <figure className="clue-cinema-ticket">
+              <img src={clue.revealImage} alt={clue.revealImageAlt || "Invitación especial"} />
+              <figcaption>Una noche de cine para los dos · Asientos H14 y H15 ♡</figcaption>
+            </figure>
+          )}
           <button className="primary" onClick={onClose}>
-            Volver al tablero
+            {clue.nextButtonLabel || "Volver al tablero"}
+          </button>
+        </div>
+      ) : clue.giveUpMessage ? (
+        <div className="clue-riddle-actions">
+          <button className="primary" type="button" onClick={() => setGaveUp(true)}>
+            Me rindo
+          </button>
+          <button className="secondary" type="button" onClick={() => onSolve(clue.id)}>
+            Descubierto
           </button>
         </div>
       ) : (
@@ -85,7 +108,7 @@ export default function ClueModal({ clue, solved, onSolve, onClose }) {
             {error}
           </p>
           <button className="primary" type="submit">
-            {needsAccessCode ? "Validar código" : clue.question ? "Comprobar respuesta" : "Marcar como descubierta"}{" "}
+            {needsAccessCode ? "Validar código" : clue.code && clue.question ? "Comprobar respuesta" : "Descubierto"}{" "}
             
           </button>
         </form>

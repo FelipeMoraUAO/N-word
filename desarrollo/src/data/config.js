@@ -3,6 +3,8 @@ export const config = {
   birthdayVersionPreview: false,
   // Cambia a false para restaurar los bloqueos por fecha y progreso.
   unlockAllEvidence: false,
+  // Vista previa de todas las pistas antes del cumpleaños; caduca al iniciar la fecha.
+  evidencePreview: false,
   // Respuesta provisional de la Evidencia 1; cambia solo este valor.
   // Acceso anticipado temporal a la primera evidencia para pruebas.
   firstEvidencePreview: false,

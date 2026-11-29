@@ -64,104 +64,113 @@
     if (headerNote) headerNote.innerHTML = "<span></span> HOY CELEBRAMOS";
 
     const roulette = root.querySelector(".daily-roulette");
-    if (roulette && !root.querySelector(".birthday-album")) {
-      const album = document.createElement("section");
-      album.className = "birthday-album";
-      album.setAttribute("aria-labelledby", "birthday-album-title");
-      album.innerHTML = '<div class="birthday-book-shell"><div class="birthday-book-inside"><div class="birthday-album-heading"><span class="eyebrow">RECUERDOS BONITOS</span><h2 id="birthday-album-title">Nuestro álbum <span aria-hidden="true">♡</span></h2><p>Un lugar para guardar fotos y las historias que vienen con ellas.</p><button class="birthday-album-close" type="button">Cerrar álbum</button></div><div class="birthday-memory-grid"></div><p class="birthday-album-error" role="alert" hidden></p></div><button class="birthday-album-cover" type="button" aria-label="Abrir álbum de recuerdos"><span class="birthday-album-cover-frame"><span class="birthday-album-cover-sparkle">✦</span><span class="eyebrow">RECUERDOS BONITOS</span><strong>Nuestro<br>álbum</strong><span class="birthday-album-cover-heart">♡</span><small>Para Natalia · 22 años</small></span></button></div>';
-      roulette.parentNode.insertBefore(album, roulette);
-      const bookCover = album.querySelector(".birthday-album-cover");
-      const closeAlbum = album.querySelector(".birthday-album-close");
-      bookCover.addEventListener("click", () => {
-        album.classList.add("is-open");
-        bookCover.tabIndex = -1;
-      });
-      closeAlbum.addEventListener("click", () => {
-        album.classList.remove("is-open");
-        bookCover.tabIndex = 0;
-        bookCover.focus();
-      });
-
-      const key = "proyecto-n:v1:birthday-memories:v1";
-      const grid = album.querySelector(".birthday-memory-grid");
-      const error = album.querySelector(".birthday-album-error");
-      let memories = [];
-      try { memories = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
-      const render = () => {
-        grid.replaceChildren();
-        memories.forEach((memory) => {
-          const figure = document.createElement("figure");
-          figure.className = "birthday-memory";
-          const image = document.createElement("img");
-          image.src = memory.image;
-          image.alt = memory.caption || "Recuerdo";
-          const caption = document.createElement("figcaption");
-          caption.textContent = memory.caption || "Un recuerdo para guardar ♡";
-          const remove = document.createElement("button");
-          remove.type = "button";
-          remove.className = "birthday-memory-remove";
-          remove.setAttribute("aria-label", "Eliminar recuerdo");
-          remove.textContent = "×";
-          remove.addEventListener("click", () => {
-            memories = memories.filter(item => item.id !== memory.id);
-            persist();
-          });
-          figure.append(image, caption, remove);
-          grid.append(figure);
-        });
-        const form = document.createElement("form");
-        form.className = "birthday-memory-add";
-        form.innerHTML = '<label class="birthday-memory-upload"><span aria-hidden="true">＋</span><b>Agrega una foto</b><small>Toca para elegirla</small><input type="file" accept="image/*" /></label><input class="birthday-memory-caption" placeholder="Escribe qué hace especial este recuerdo…" aria-label="Texto para la foto" /><button class="birthday-memory-save" type="submit" disabled>Guardar recuerdo ♡</button>';
-        const fileInput = form.querySelector('input[type="file"]');
-        const upload = form.querySelector(".birthday-memory-upload");
-        const captionInput = form.querySelector(".birthday-memory-caption");
-        const saveButton = form.querySelector(".birthday-memory-save");
-        let imageData = "";
-        fileInput.addEventListener("change", () => {
-          const file = fileInput.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            const sourceImage = new Image();
-            sourceImage.onload = () => {
-              const scale = Math.min(1, 1400 / Math.max(sourceImage.width, sourceImage.height));
-              const canvas = document.createElement("canvas");
-              canvas.width = Math.round(sourceImage.width * scale);
-              canvas.height = Math.round(sourceImage.height * scale);
-              canvas.getContext("2d").drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
-              imageData = canvas.toDataURL("image/jpeg", 0.78);
-              upload.classList.add("has-preview");
-              const preview = document.createElement("img");
-              preview.src = imageData;
-              preview.alt = "Vista previa de la foto";
-              upload.replaceChildren(preview, fileInput);
-              saveButton.disabled = false;
-            };
-            sourceImage.src = String(reader.result);
-          };
-          reader.readAsDataURL(file);
-        });
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          if (!imageData) return;
-          memories.push({ id: `${Date.now()}-${Math.random()}`, image: imageData, caption: captionInput.value.trim() });
-          persist();
-        });
-        grid.append(form);
+    if (roulette && !root.querySelector(".birthday-turntable")) {
+      const player = document.createElement("section");
+      player.className = "birthday-turntable";
+      player.setAttribute("aria-label", "Reproductor de musica");
+      player.innerHTML = '<div class="birthday-turntable-vinyl" aria-hidden="true"><span class="birthday-record-label"><span class="birthday-record-secret">?</span><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/39/9e/68/399e6848-7d05-0c93-87ff-fbf5c40109af/825646534272.jpg/600x600bf-60.jpg" alt=""></span></div><div class="birthday-turntable-card"><div class="birthday-turntable-mystery"><span class="eyebrow">UN DETALLE PARA TI</span><h2>Una canción<br>que elegí para ti</h2><p>Hay una sorpresa esperando play ♡</p><button class="birthday-record-toggle birthday-record-mystery-toggle" type="button" aria-label="Reproducir desde 3:09">&#9654;</button></div><img class="birthday-turntable-cover" src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/39/9e/68/399e6848-7d05-0c93-87ff-fbf5c40109af/825646534272.jpg/600x600bf-60.jpg" alt="Portada de Melendi con su guitarra" loading="lazy"><div class="birthday-turntable-copy"><span class="eyebrow">UNA CANCION PARA TI</span><h2>Tu Jard&iacute;n con Enanitos</h2><p class="birthday-track-artist">Melendi</p><div class="birthday-track-progress" role="progressbar" aria-label="Progreso de la cancion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><div class="birthday-track-time"><span class="birthday-track-current">0:00</span><span class="birthday-track-duration">0:00</span></div><div class="birthday-track-actions"><button class="birthday-record-toggle" type="button" aria-label="Reproducir desde 3:09">&#9654;</button><button class="birthday-record-full" type="button">Escuchar completa</button></div></div></div>';
+      roulette.parentNode.insertBefore(player, roulette);
+      const recordAudio = new Audio("./assets/audio/tu-jardin-con-enanitos.mp3");
+      recordAudio.preload = "metadata";
+      recordAudio.loop = false;
+      const recordButton = player.querySelector(".birthday-turntable-copy .birthday-record-toggle");
+      const mysteryButton = player.querySelector(".birthday-record-mystery-toggle");
+      const fullButton = player.querySelector(".birthday-record-full");
+      const progress = player.querySelector(".birthday-track-progress");
+      const currentTime = player.querySelector(".birthday-track-current");
+      const duration = player.querySelector(".birthday-track-duration");
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      let recordContext = null;
+      let recordGain = null;
+      let pauseInProgress = false;
+      let fadingAtEnd = false;
+      const prepareRecordAudio = () => {
+        if (!AudioContextClass || recordContext) return;
+        recordContext = new AudioContextClass();
+        const source = recordContext.createMediaElementSource(recordAudio);
+        recordGain = recordContext.createGain();
+        recordGain.gain.value = 0;
+        source.connect(recordGain).connect(recordContext.destination);
+        recordAudio.volume = 1;
       };
-      const persist = () => {
-        try {
-          localStorage.setItem(key, JSON.stringify(memories));
-          error.hidden = true;
-          render();
-        } catch {
-          error.textContent = "Esta foto es demasiado grande para guardarla. Prueba con una imagen más pequeña.";
-          error.hidden = false;
+      const fadeRecordTo = (target, seconds) => {
+        if (!recordGain || !recordContext) return Promise.resolve();
+        const now = recordContext.currentTime;
+        recordGain.gain.cancelScheduledValues(now);
+        recordGain.gain.setValueAtTime(recordGain.gain.value, now);
+        recordGain.gain.linearRampToValueAtTime(target, now + seconds);
+        return new Promise(resolve => window.setTimeout(resolve, seconds * 1000));
+      };
+      const formatTime = (value) => {
+        if (!Number.isFinite(value)) return "0:00";
+        const seconds = Math.floor(value);
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      };
+      const updateProgress = () => {
+        const percent = recordAudio.duration ? (recordAudio.currentTime / recordAudio.duration) * 100 : 0;
+        progress.style.setProperty("--track-progress", `${percent}%`);
+        progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+        currentTime.textContent = formatTime(recordAudio.currentTime);
+        duration.textContent = formatTime(recordAudio.duration);
+      };
+      const revealSong = () => player.classList.add("has-revealed-song");
+      const startPlayback = async (fromBeginning) => {
+        if (pauseInProgress) return;
+        if (recordAudio.paused) {
+          window.dispatchEvent(new Event("proyecto-n:pause-background-music"));
+          try {
+            prepareRecordAudio();
+            if (recordContext?.state !== "running") recordContext?.resume().catch(() => {});
+            if (recordGain && recordContext) {
+              const now = recordContext.currentTime;
+              recordGain.gain.cancelScheduledValues(now);
+              recordGain.gain.setValueAtTime(0, now);
+            }
+            recordAudio.currentTime = fromBeginning ? 0 : Math.min(189, Number.isFinite(recordAudio.duration) ? recordAudio.duration : 189);
+            await recordAudio.play();
+            fadeRecordTo(0.86, 3);
+            revealSong();
+            player.classList.add("is-playing");
+            recordButton.innerHTML = "&#10074;&#10074;";
+            recordButton.setAttribute("aria-label", "Pausar la cancion");
+          } catch {
+            recordButton.innerHTML = "&#9654;";
+            window.dispatchEvent(new Event("proyecto-n:resume-background-music"));
+          }
+        } else if (fromBeginning) {
+          revealSong();
+          recordAudio.currentTime = 0;
+        } else {
+          pauseInProgress = true;
+          recordButton.innerHTML = "&#9654;";
+          recordButton.setAttribute("aria-label", "Reproducir Tu Jard&iacute;n con Enanitos");
+          fadeRecordTo(0, 1.2).then(() => {
+            recordAudio.pause();
+            player.classList.remove("is-playing");
+            pauseInProgress = false;
+            window.dispatchEvent(new Event("proyecto-n:resume-background-music"));
+          });
         }
       };
-      render();
+      recordButton.addEventListener("click", () => startPlayback(false));
+      mysteryButton.addEventListener("click", () => startPlayback(false));
+      fullButton.addEventListener("click", () => startPlayback(true));
+      recordAudio.addEventListener("timeupdate", () => {
+        updateProgress();
+        if (!fadingAtEnd && Number.isFinite(recordAudio.duration) && recordAudio.duration - recordAudio.currentTime <= 1.3) {
+          fadingAtEnd = true;
+          fadeRecordTo(0, 1.2);
+        }
+      });
+      recordAudio.addEventListener("loadedmetadata", updateProgress);
+      recordAudio.addEventListener("ended", () => {
+        fadingAtEnd = false;
+        player.classList.remove("is-playing");
+        recordButton.innerHTML = "&#9654;";
+        recordButton.setAttribute("aria-label", "Reproducir Tu Jard&iacute;n con Enanitos");
+        window.dispatchEvent(new Event("proyecto-n:resume-background-music"));
+      });
     }
-
     root.querySelector(".countdown, .countdown-message")?.classList.add("birthday-countdown-hidden");
     document.title = "¡Feliz cumpleaños, Natalia! · Proyecto N";
     return true;

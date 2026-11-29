@@ -2,7 +2,9 @@ import { isEvidenceAvailable } from "../lib/game";
 export default function ClueCard({ clue, index, unlocked, solved, onOpen }) {
   const unlockLabel = !isEvidenceAvailable(clue) && clue.unlockAt
     ? `Disponible el ${new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Bogota" }).format(new Date(clue.unlockAt))}`
-    : "Responde la pregunta para desbloquear";
+    : clue.requires?.length
+      ? "Descubre la pista anterior para desbloquear"
+      : "Responde la pregunta para desbloquear";
   return (
     <button
       className={`clue-card ${clue.type} ${unlocked ? "unlocked" : "locked"} ${solved ? "solved" : ""}`}

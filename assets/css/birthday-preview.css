@@ -85,6 +85,51 @@ body.birthday-active .site-header { border-bottom-color: #edcdda; }
 body.birthday-active .header-note > span { background: #e680a8; box-shadow: 0 0 0 4px #f8dce7; }
 body.birthday-active .board { border-color: #ecc7d6; box-shadow: 0 12px 34px #ac66801a; }
 body.birthday-active .birthday-album { max-width: 920px; margin: 8px auto 64px; padding: 30px clamp(18px, 4vw, 38px) 34px; border: 1px solid #edc8d8; border-radius: 20px; background: linear-gradient(145deg, #fff6fa, #fffaf8 55%, #fff2f7); box-shadow: 0 14px 38px #ac668014; }
+body.birthday-active .birthday-turntable { position: relative; display: flex; max-width: 920px; min-height: 350px; margin: 8px auto 64px; padding: 42px clamp(24px, 5vw, 56px); align-items: center; justify-content: flex-end; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+body.birthday-active .birthday-turntable-vinyl { position: absolute; left: 5%; top: 50%; display: grid; width: clamp(230px, 39vw, 360px); aspect-ratio: 1; place-items: center; border: 1px solid #f6dce7; border-radius: 50%; background: repeating-radial-gradient(circle, #d78ba9 0 2px, #edb7cb 3px 5px, #ca789a 6px 8px); box-shadow: 0 12px 32px #703c5233, inset 0 0 0 8px #fff5; transform: translateY(-50%); }
+body.birthday-active .birthday-turntable-vinyl::before, body.birthday-active .birthday-turntable-vinyl::after { position: absolute; inset: 14%; border: 1px solid #fce8f04d; border-radius: 50%; content: ""; }
+body.birthday-active .birthday-turntable-vinyl::after { inset: 28%; }
+body.birthday-active .birthday-turntable .birthday-record-label { position: relative; z-index: 1; display: block; width: 36%; aspect-ratio: 1; overflow: hidden; border: 5px solid #fff4e9; border-radius: 50%; background: #fff4e9; box-shadow: 0 3px 12px #703c524d; }
+body.birthday-active .birthday-record-label img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+body.birthday-active .birthday-turntable.is-playing .birthday-turntable-vinyl { animation: birthday-vinyl-spin 2.5s linear infinite; }
+body.birthday-active .birthday-turntable-card { position: relative; z-index: 1; display: grid; width: min(610px, 78%); min-height: 260px; padding: clamp(20px, 3vw, 32px); grid-template-columns: minmax(130px, 210px) 1fr; align-items: center; gap: clamp(18px, 3vw, 28px); border: 1px solid #efd2de; border-radius: 5px; background: linear-gradient(145deg, #fffdfa, #fff5f8); box-shadow: 0 18px 42px #703c5226, 0 2px 7px #703c5212, inset 0 0 0 5px #fff8; transform: rotate(-.45deg); }
+body.birthday-active .birthday-turntable-cover { display: block; width: 100%; aspect-ratio: 1; border: 1px solid #fff; object-fit: cover; box-shadow: inset 0 0 0 7px #fff2, 0 4px 14px #703c5226; }
+body.birthday-active .birthday-turntable-card { transition: min-height .65s ease, box-shadow .65s ease, transform .65s ease; }
+body.birthday-active .birthday-turntable:not(.has-revealed-song) .birthday-turntable-cover,
+body.birthday-active .birthday-turntable:not(.has-revealed-song) .birthday-turntable-copy { display: none; }
+body.birthday-active .birthday-turntable:not(.has-revealed-song) .birthday-turntable-card { min-height: 220px; grid-template-columns: 1fr; }
+body.birthday-active .birthday-turntable-mystery { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; transition: opacity .45s ease, transform .6s ease; }
+body.birthday-active .birthday-turntable-mystery .eyebrow { color: #a85b7a; letter-spacing: 2px; }
+body.birthday-active .birthday-turntable-mystery h2 { margin: 14px 0 9px; color: #633d51; font: 500 clamp(28px, 4vw, 40px)/1.12 "Playfair Display",Georgia,serif; }
+body.birthday-active .birthday-turntable-mystery p { margin: 0; color: #8e6779; font: italic 14px/1.5 Georgia,serif; }
+body.birthday-active .birthday-record-mystery-toggle { margin: 18px auto 0; }
+body.birthday-active .birthday-turntable:not(.has-revealed-song) .birthday-record-label img { display: none; }
+body.birthday-active .birthday-record-secret { display: grid; width: 100%; height: 100%; place-items: center; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f6d7e3, #d989a9); color: #fffaf7; font: 42px/1 Georgia,serif; }
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-record-label img { display: block; }
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-record-secret { display: none; }
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-turntable-card { animation: birthday-card-reveal .85s cubic-bezier(.2,.75,.25,1) both; }
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-turntable-mystery { pointer-events: none; animation: birthday-mystery-away .45s ease forwards; }
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-turntable-cover,
+body.birthday-active .birthday-turntable.has-revealed-song .birthday-turntable-copy { animation: birthday-song-reveal .75s .12s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes birthday-card-reveal { from { opacity: .8; box-shadow: 0 8px 20px #703c5215; } to { opacity: 1; box-shadow: 0 18px 42px #703c5226, 0 2px 7px #703c5212, inset 0 0 0 5px #fff8; } }
+@keyframes birthday-mystery-away { to { opacity: 0; transform: translateY(-12px) scale(.96); } }
+@keyframes birthday-song-reveal { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { body.birthday-active .birthday-turntable-card, body.birthday-active .birthday-turntable-mystery, body.birthday-active .birthday-turntable-cover, body.birthday-active .birthday-turntable-copy { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+body.birthday-active .birthday-turntable-copy { min-width: 0; text-align: left; }
+body.birthday-active .birthday-turntable-copy .eyebrow { color: #a85b7a; letter-spacing: 2px; }
+body.birthday-active .birthday-turntable-copy h2 { margin: 10px 0 24px; color: #633d51; font: 500 clamp(27px, 4vw, 42px)/1.08 "Playfair Display",Georgia,serif; }
+body.birthday-active .birthday-track-artist { margin: -14px 0 20px; color: #8e6779; font-size: 14px; }
+body.birthday-active .birthday-track-progress { height: 5px; margin: 0; overflow: hidden; border-radius: 999px; background: #eadce1; }
+body.birthday-active .birthday-track-progress span { display: block; width: var(--track-progress, 0%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d887a6, #a74c76); transition: width .18s linear; }
+body.birthday-active .birthday-track-time { display: flex; justify-content: space-between; margin: 7px 0 13px; color: #a18190; font: 11px/1.2 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+body.birthday-active .birthday-track-actions { display: flex; align-items: center; gap: 12px; }
+body.birthday-active .birthday-record-toggle { display: grid; width: 54px; height: 54px; flex: 0 0 auto; place-items: center; border: 1px solid #e1bdcd; border-radius: 50%; background: linear-gradient(145deg, #fffafd, #faeaf1); color: #934b6d; font: 700 19px/1 system-ui,sans-serif; cursor: pointer; box-shadow: 0 5px 14px #703c5218, inset 0 1px #fff; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+body.birthday-active .birthday-record-toggle:hover { transform: translateY(-2px); background: #f9e8ef; box-shadow: 0 7px 18px #703c5225; }
+body.birthday-active .birthday-record-toggle:focus-visible { outline: 2px solid #a74c76; outline-offset: 4px; }
+body.birthday-active .birthday-record-full { min-height: 42px; padding: 0 17px; border: 1px solid #d9b6c5; border-radius: 999px; background: #fffafc; color: #874765; font: 600 12px/1 system-ui,sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+body.birthday-active .birthday-record-full:hover { transform: translateY(-1px); background: #f9e8ef; }
+body.birthday-active .birthday-record-full:focus-visible { outline: 2px solid #a74c76; outline-offset: 3px; }
+@media (max-width: 600px) { body.birthday-active .birthday-turntable { min-height: 280px; margin: 0 auto 46px; padding: 24px 14px; justify-content: center; } body.birthday-active .birthday-turntable-vinyl { left: 1%; width: clamp(180px, 58vw, 250px); opacity: .88; } body.birthday-active .birthday-turntable-card { width: 90%; min-height: 0; padding: 16px; grid-template-columns: 90px 1fr; gap: 14px; transform: rotate(-.4deg) translateX(12px); } body.birthday-active .birthday-turntable:not(.has-revealed-song) .birthday-turntable-card { min-height: 190px; grid-template-columns: 1fr; } body.birthday-active .birthday-turntable-copy h2 { margin: 8px 0 14px; font-size: clamp(23px, 7vw, 30px); } body.birthday-active .birthday-turntable-copy .eyebrow { font-size: 8px; letter-spacing: 1px; } body.birthday-active .birthday-record-toggle { width: 46px; height: 46px; } body.birthday-active .birthday-record-full { min-height: 38px; padding: 0 11px; font-size: 10px; } body.birthday-active .birthday-track-actions { gap: 8px; } }
 body.birthday-active .birthday-album-heading { margin-bottom: 22px; text-align: center; }
 body.birthday-active .birthday-album-heading .eyebrow { color: #b76486; letter-spacing: 2px; }
 body.birthday-active .birthday-album-heading h2 { margin: 9px 0 5px; color: #713d54; font-family: "Playfair Display", Georgia, serif; font-size: clamp(30px, 4vw, 40px); font-weight: 500; }
@@ -122,6 +167,16 @@ body.birthday-active .birthday-album-cover-frame strong { position: relative; z-
 body.birthday-active .birthday-album-cover-heart { position: relative; z-index: 1; color: #ffe5ef; font: 38px/1 Georgia, serif; }
 body.birthday-active .birthday-album-cover-frame small { position: absolute; bottom: 20px; color: #ffedf4; font-family: Georgia, serif; font-size: 14px; letter-spacing: 1px; }
 body.birthday-active .birthday-album-cover-sparkle { position: absolute; top: 18px; right: 24px; color: #f8d5e3; font-size: 25px; }
+body.birthday-active .birthday-record { position: relative; z-index: 1; display: grid; width: clamp(128px, 22vw, 190px); aspect-ratio: 1; place-items: center; border: 1px solid #fff8; border-radius: 50%; background: repeating-radial-gradient(circle, #6d344f 0 2px, #793b59 3px 4px, #613047 5px 6px); box-shadow: 0 10px 24px #69324c66, inset 0 0 0 5px #ffffff12; }
+body.birthday-active .birthday-record::before, body.birthday-active .birthday-record::after { position: absolute; inset: 13%; border: 1px solid #fff2; border-radius: 50%; content: ""; }
+body.birthday-active .birthday-record::after { inset: 27%; }
+body.birthday-active .birthday-record-label { display: grid; width: 34%; aspect-ratio: 1; place-items: center; border: 2px solid #fce8f0; border-radius: 50%; background: radial-gradient(circle, #e6a9c1, #b95e84); color: #fff8fb; font: 27px/1 Georgia,serif; }
+body.birthday-active .birthday-album-cover.is-playing .birthday-record { animation: birthday-vinyl-spin 2.5s linear infinite; }
+@keyframes birthday-vinyl-spin { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+body.birthday-active .birthday-record-title { font-size: clamp(26px, 4vw, 38px); }
+body.birthday-active .birthday-record-toggle { position: relative; z-index: 3; margin-top: 2px; padding: 10px 20px; border: 1px solid #ffe8f1aa; border-radius: 999px; background: #fff2f7; color: #934b6d; font: 600 13px/1.2 system-ui,sans-serif; cursor: pointer; }
+body.birthday-active .birthday-record-toggle:hover { background: #fff; }
+@media (prefers-reduced-motion: reduce) { body.birthday-active .birthday-album-cover.is-playing .birthday-record { animation: none; } }
 body.birthday-active .birthday-album-close { margin-top: 12px; padding: 7px 15px; border: 1px solid #e7b8cb; border-radius: 999px; background: #fff8fb; color: #a84c76; font: inherit; font-size: 12px; cursor: pointer; }
 body.birthday-active .clue-card:before { content: "♡  ♡"; position: absolute; top: 9px; right: 9px; z-index: 1; color: #e878a2; font: 15px/1 Georgia, serif; letter-spacing: 2px; opacity: .78; pointer-events: none; }
 body.birthday-active .daily-roulette { border-color: #edcbd9; background: linear-gradient(135deg, #fff8fb, #fff5f2 58%, #fff9fb); box-shadow: 0 12px 34px #ac668012; }
@@ -129,6 +184,19 @@ body.birthday-active .secret-section { border-color: #e9c4d3; background: linear
 body.birthday-active .rewards-section { background: linear-gradient(135deg, #fff8fb, #fffaf7); border-color: #edcbd9; }
 body.birthday-active footer { border-top-color: #edcbd9; }
 @media (max-width: 650px) { .page-balloon { opacity: .72; } .page-balloon:nth-child(3n) { display: none; } .page-confetti { opacity: .38; } }
+body.birthday-active .clue-modal-content { white-space: pre-line; }
+body.birthday-active .clue-cinema-ticket { margin: 20px 0; padding: 13px; overflow: hidden; border: 1px solid #ebcad8; border-radius: 17px; background: linear-gradient(145deg, #fff9fb, #f8eaf1); box-shadow: 0 10px 28px #703c5216, inset 0 1px #fff; }
+body.birthday-active .clue-cinema-ticket img { display: block; width: 100%; height: auto; max-height: 34svh; object-fit: contain; }
+body.birthday-active .clue-cinema-ticket figcaption { margin-top: 8px; color: #8e6779; font: italic 13px/1.5 Georgia,serif; text-align: center; }
+body.birthday-active .clue-cinema-reveal .clue-cinema-ticket { animation: cinema-ticket-arrive .9s cubic-bezier(.2,.8,.25,1) both; }
+body.birthday-active .clue-riddle-actions { display: grid; gap: 9px; margin-top: 20px; }
+body.birthday-active .clue-riddle-actions .primary, body.birthday-active .clue-riddle-actions .secondary { width: 100%; }
+body.birthday-active .clue-riddle-actions .secondary { border: 1px solid #e5c1d1; border-radius: 8px; padding: 12px 16px; color: #8e526e; background: #fff8fb; font: inherit; font-weight: 600; cursor: pointer; }
+body.birthday-active .clue-give-up-screen { min-height: 230px; display: grid; align-content: center; text-align: center; margin-top: 22px; padding: 22px; border: 1px solid #ebcad8; border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, #fff 0, #fff8fb 72%); box-shadow: inset 0 1px #fff, 0 12px 28px #703c5210; animation: page-rise-in .6s cubic-bezier(.2,.8,.25,1) both; }
+body.birthday-active .clue-give-up-screen p { margin: 0 auto 16px; max-width: 330px; color: #713e58; font: italic 24px/1.45 Georgia,serif; }
+body.birthday-active .clue-give-up-screen .primary { margin-top: 0; }
+@keyframes cinema-ticket-arrive { 0% { opacity: 0; filter: blur(6px); transform: translateY(24px) scale(.92) rotate(-2deg); } 65% { opacity: 1; filter: blur(0); transform: translateY(-3px) scale(1.015) rotate(.5deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@media(prefers-reduced-motion:reduce) { body.birthday-active .clue-cinema-reveal .clue-cinema-ticket, body.birthday-active .clue-give-up-screen { animation:none; } }
 @media (max-width: 600px) {
   .main-container { width: 100%; padding-inline: 16px; }
   .site-header { min-height: 52px; padding-inline: 18px; }
